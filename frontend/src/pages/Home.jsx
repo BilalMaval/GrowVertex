@@ -354,6 +354,9 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Lead Magnet Section */}
+      <LeadMagnetSection />
+
       {/* Contact Form Section */}
       <section data-testid="contact-section" className="section-padding gradient-bg">
         <div className="container-custom">
