@@ -13,6 +13,7 @@ import CRMAutomation from './pages/CRMAutomation';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import Booking from './pages/Booking';
+import Contact from './pages/Contact';
 import './App.css';
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/booking" element={<Booking />} />
+            <Route path="/contact" element={<Contact />} />
           </Routes>
           <Footer />
           {/* <Chatbot /> */}
