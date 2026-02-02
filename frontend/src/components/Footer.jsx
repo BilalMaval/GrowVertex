@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook, Instagram, MessageCircle } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -11,12 +11,14 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#00D9FF] to-[#10B981] flex items-center justify-center">
-                <span className="text-white font-bold text-xl">GV</span>
-              </div>
-              <span className="text-xl font-bold text-white">GrowVertex</span>
-            </div>
+            <Link to="/" className="flex items-center space-x-3">
+              <img 
+                src="/growvertex-logo.png" 
+                alt="GrowVertex" 
+                className="h-10 w-auto"
+                style={{ filter: 'brightness(1.1)' }}
+              />
+            </Link>
             <p className="text-sm text-gray-400">
               Accelerate Growth With Intelligence. AI automation solutions for local businesses in USA & Canada.
             </p>
@@ -76,9 +78,19 @@ const Footer = () => {
                   info@growvertex.online
                 </a>
               </li>
+              <li className="flex items-center space-x-2 text-sm text-gray-400">
+                <MessageCircle size={16} className="text-[#00D9FF]" />
+                <a href="https://wa.me/19027078554" target="_blank" rel="noopener noreferrer" className="hover:text-[#00D9FF] transition-colors">
+                  +1 (902) 707-8554
+                </a>
+              </li>
               <li className="flex items-start space-x-2 text-sm text-gray-400">
                 <MapPin size={16} className="text-[#00D9FF] mt-1" />
-                <span>Serving USA & Canada</span>
+                <span>
+                  1001 S. Main St. STE 500<br />
+                  Kalispell, MT 59901<br />
+                  USA
+                </span>
               </li>
             </ul>
             <div className="flex space-x-4 mt-4">
@@ -90,6 +102,9 @@ const Footer = () => {
               </a>
               <a href="#" className="text-gray-400 hover:text-[#00D9FF] transition-colors" data-testid="footer-social-facebook">
                 <Facebook size={20} />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-[#00D9FF] transition-colors" data-testid="footer-social-instagram">
+                <Instagram size={20} />
               </a>
             </div>
           </div>
