@@ -11,7 +11,7 @@ const Chatbot = () => {
   const [messages, setMessages] = useState([
     {
       type: 'bot',
-      text: "Hi! I'm the GrowVertex AI assistant. I can help you learn about our AI automation services for local businesses. What would you like to know?",
+      text: "Hi! I am the GrowVertex AI assistant. I can help you learn about our AI automation services for local businesses. What would you like to know?",
       suggestions: [
         'Tell me about AI automation',
         'How does local SEO work?',
@@ -25,7 +25,9 @@ const Chatbot = () => {
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   useEffect(() => {
@@ -56,7 +58,7 @@ const Chatbot = () => {
       console.error('Chat error:', error);
       const errorMessage = {
         type: 'bot',
-        text: "I'm having trouble connecting. Please try again or contact us directly.",
+        text: "I am having trouble connecting. Please try again or contact us directly.",
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
@@ -70,7 +72,6 @@ const Chatbot = () => {
 
   return (
     <>
-      {/* Chat Button */}
       {!isOpen && (
         <button
           data-testid="chatbot-open-button"
@@ -81,13 +82,11 @@ const Chatbot = () => {
         </button>
       )}
 
-      {/* Chat Window */}
       {isOpen && (
         <div
           data-testid="chatbot-window"
           className="fixed bottom-6 right-6 z-50 w-96 h-[600px] glass rounded-2xl shadow-2xl flex flex-col animate-fade-in-up"
         >
-          {/* Header */}
           <div className="bg-gradient-to-r from-[#00D9FF] to-[#10B981] p-4 rounded-t-2xl flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
@@ -107,7 +106,6 @@ const Chatbot = () => {
             </button>
           </div>
 
-          {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.map((message, index) => (
               <div key={index}>
@@ -128,7 +126,6 @@ const Chatbot = () => {
                   </div>
                 </div>
 
-                {/* Suggestions */}
                 {message.suggestions && message.suggestions.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-2">
                     {message.suggestions.map((suggestion, idx) => (
@@ -167,7 +164,6 @@ const Chatbot = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input */}
           <div className="p-4 border-t border-gray-700">
             <form
               onSubmit={(e) => {
