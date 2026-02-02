@@ -7,6 +7,7 @@ import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../components/ui/accordion';
 import { ArrowRight, Bot, TrendingUp, Globe, Users, Check, Zap, Target, BarChart } from 'lucide-react';
+import LeadMagnetSection from '../components/LeadMagnetSection';
 import axios from 'axios';
 import { toast } from 'sonner';
 
