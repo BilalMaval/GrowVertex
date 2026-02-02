@@ -4,7 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Toaster } from './components/ui/sonner';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-// import Chatbot from './components/Chatbot';
+import Chatbot from './components/Chatbot';
 import Home from './pages/Home';
 import AIAutomation from './pages/AIAutomation';
 import LocalSEO from './pages/LocalSEO';
@@ -32,7 +32,7 @@ function App() {
             <Route path="/booking" element={<Booking />} />
           </Routes>
           <Footer />
-          {/* <Chatbot /> */}
+          <Chatbot />
           <Toaster position="bottom-right" />
         </div>
       </BrowserRouter>
