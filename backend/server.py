@@ -83,6 +83,22 @@ class ChatResponse(BaseModel):
     response: str
     suggestions: List[str] = []
 
+class LeadMagnetDownload(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: EmailStr
+    company: Optional[str] = None
+    resource_type: str  # "roi_calculator" or "seo_checklist"
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class LeadMagnetDownloadCreate(BaseModel):
+    name: str
+    email: EmailStr
+    company: Optional[str] = None
+    resource_type: str
+
 # Chatbot knowledge base
 CHATBOT_RESPONSES = {
     "ai automation": "AI automation helps local businesses streamline operations, reduce manual work, and improve efficiency. We implement custom solutions including lead capture automation, CRM integration, chatbots, and workflow automation. Would you like to know about specific automation solutions?",
@@ -272,6 +288,24 @@ async def calendly_webhook(request: Request):
     except Exception as e:
         logger.error(f"Error processing webhook: {str(e)}")
         return {"status": "error", "message": str(e)}
+
+@api_router.post("/lead-magnet", response_model=LeadMagnetDownload)
+async def download_lead_magnet(input: LeadMagnetDownloadCreate):
+    """Track lead magnet downloads"""
+    try:
+        download_dict = input.model_dump()
+        download_obj = LeadMagnetDownload(**download_dict)
+        
+        doc = download_obj.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        
+        await db.lead_magnet_downloads.insert_one(doc)
+        logger.info(f"Lead magnet download: {download_obj.email} - {download_obj.resource_type}")
+        
+        return download_obj
+    except Exception as e:
+        logger.error(f"Error tracking lead magnet: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to process download")
 
 # Include router
 app.include_router(api_router)
